@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saffron Street Kitchen</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- AOS Animation CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            saffron: {
+              50: '#fff9f0', 100: '#ffeed6', 200: '#ffdbad', 300: '#ffc27a',
+              400: '#ffa142', 500: '#ff8414', 600: '#f06a06', 700: '#c75007',
+              800: '#9e3f0e', 900: '#7f350f', 950: '#451805',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #fff9f0; color: #1f2937; }
+    
+    /* Navbar Scroll States */
+    #navbar { transition: all 0.3s ease; }
+    #navbar.scrolled { background-color: white; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    #navbar:not(.scrolled) { background-color: transparent; padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    #navbar.scrolled .nav-text { color: #111827; }
+    #navbar:not(.scrolled) .nav-text { color: white; }
+    #navbar.scrolled .nav-link { color: #374151; }
+    #navbar:not(.scrolled) .nav-link { color: rgba(255,255,255,0.9); }
+    #navbar.scrolled .nav-icon { color: #f06a06; }
+    #navbar:not(.scrolled) .nav-icon { color: white; }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- Navbar -->
+  <nav id="navbar" class="fixed w-full z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center">
+        <div class="flex items-center gap-2">
+          <i data-lucide="utensils-crossed" class="nav-icon h-8 w-8 transition-colors"></i>
+          <span class="nav-text font-serif text-2xl font-bold transition-colors">Saffron Street</span>
+        </div>
+        <div class="hidden md:flex space-x-8">
+          <a href="#home" class="nav-link font-medium hover:text-saffron-500 transition-colors">Home</a>
+          <a href="#about" class="nav-link font-medium hover:text-saffron-500 transition-colors">About</a>
+          <a href="#menu" class="nav-link font-medium hover:text-saffron-500 transition-colors">Menu</a>
+          <a href="#gallery" class="nav-link font-medium hover:text-saffron-500 transition-colors">Gallery</a>
+          <a href="#contact" class="nav-link font-medium hover:text-saffron-500 transition-colors">Contact</a>
+        </div>
+        <div class="md:hidden">
+          <button id="mobile-menu-btn" class="nav-text transition-colors">
+            <i data-lucide="menu" class="h-6 w-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden bg-white shadow-xl absolute w-full left-0 top-full">
+      <div class="px-4 pt-2 pb-6 space-y-2">
+        <a href="#home" class="mobile-link block px-3 py-2 text-base font-medium text-gray-900 hover:bg-saffron-50 hover:text-saffron-600 rounded-md">Home</a>
+        <a href="#about" class="mobile-link block px-3 py-2 text-base font-medium text-gray-900 hover:bg-saffron-50 hover:text-saffron-600 rounded-md">About</a>
+        <a href="#menu" class="mobile-link block px-3 py-2 text-base font-medium text-gray-900 hover:bg-saffron-50 hover:text-saffron-600 rounded-md">Menu</a>
+        <a href="#gallery" class="mobile-link block px-3 py-2 text-base font-medium text-gray-900 hover:bg-saffron-50 hover:text-saffron-600 rounded-md">Gallery</a>
+        <a href="#contact" class="mobile-link block px-3 py-2 text-base font-medium text-gray-900 hover:bg-saffron-50 hover:text-saffron-600 rounded-md">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Restaurant interior" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+      <div class="absolute inset-0 bg-black/60"></div>
+    </div>
+    <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-16" data-aos="fade-up" data-aos-duration="1000">
+      <span class="text-saffron-400 font-medium tracking-wider uppercase text-sm md:text-base mb-4 block">Welcome to Saffron Street Kitchen</span>
+      <h1 class="text-5xl md:text-7xl font-serif font-bold text-white mb-6 leading-tight">Taste the Flavor of <span class="text-saffron-500">Perfection</span></h1>
+      <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto font-light">A modern casual dining experience in Bahadurabad, bringing you a perfect fusion of Pakistani and continental flavors.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#menu" class="inline-flex items-center justify-center px-8 py-4 text-base font-medium text-white bg-saffron-600 hover:bg-saffron-700 rounded-full transition-colors duration-300">
+          Explore Menu <i data-lucide="chevron-right" class="ml-2 h-5 w-5"></i>
+        </a>
+        <a href="#contact" class="inline-flex items-center justify-center px-8 py-4 text-base font-medium text-white border-2 border-white/30 hover:border-white hover:bg-white/10 rounded-full transition-colors duration-300">Book a Table</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div class="relative" data-aos="fade-right" data-aos-duration="1000">
+          <div class="relative h-[500px] w-full rounded-2xl overflow-hidden shadow-2xl">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Cozy dining experience" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+          </div>
+          <div class="absolute -bottom-8 -right-8 bg-saffron-50 p-6 rounded-xl shadow-xl hidden md:block border border-saffron-100">
+            <p class="text-4xl font-serif font-bold text-saffron-600 mb-1">10+</p>
+            <p class="text-gray-600 font-medium">Years of Culinary<br/>Excellence</p>
+          </div>
+        </div>
+        <div data-aos="fade-left" data-aos-duration="1000">
+          <h2 class="text-saffron-600 font-medium tracking-wider uppercase text-sm mb-2">Our Story</h2>
+          <h3 class="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-6">A Fusion of Tradition & Modern Taste</h3>
+          <div class="space-y-6 text-gray-600 text-lg leading-relaxed">
+            <p>Located in the heart of Bahadurabad, Karachi, Saffron Street Kitchen is a modern casual dining restaurant born from a passion for exceptional food and warm hospitality.</p>
+            <p>We offer a carefully curated fusion of authentic Pakistani and contemporary continental flavors. Our chefs focus on using only the freshest ingredients to deliver rich, unforgettable tastes in every bite.</p>
+            <p>Whether you're planning a family dinner, a catch-up with friends, or a special celebration, our cozy and welcoming environment provides the perfect backdrop for creating lasting memories over great food.</p>
+          </div>
+          <div class="mt-10">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Signature_of_John_Hancock.svg/1200px-Signature_of_John_Hancock.svg.png" alt="Chef Signature" class="h-12 opacity-40" referrerpolicy="no-referrer" />
+            <p class="mt-2 font-serif font-bold text-gray-900">Head Chef</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="py-24 bg-saffron-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <h2 class="text-saffron-600 font-medium tracking-wider uppercase text-sm mb-2">Our Specialties</h2>
+        <h3 class="text-4xl md:text-5xl font-serif font-bold text-gray-900">Menu Highlights</h3>
+        <div class="w-24 h-1 bg-saffron-500 mx-auto mt-6 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Item 1 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 group" data-aos="fade-up" data-aos-delay="0">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chicken Handi" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" referrerpolicy="no-referrer" />
+            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-saffron-700 uppercase tracking-wider">Pakistani</div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-4">
+              <h4 class="text-xl font-serif font-bold text-gray-900">Chicken Handi</h4>
+              <span class="text-lg font-bold text-saffron-600 whitespace-nowrap ml-4">Rs. 1,200</span>
+            </div>
+            <p class="text-gray-600 leading-relaxed text-sm">Creamy, rich, and aromatic traditional chicken curry cooked in a clay pot.</p>
+          </div>
+        </div>
+        <!-- Item 2 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 group" data-aos="fade-up" data-aos-delay="100">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Beef Biryani" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" referrerpolicy="no-referrer" />
+            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-saffron-700 uppercase tracking-wider">Pakistani</div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-4">
+              <h4 class="text-xl font-serif font-bold text-gray-900">Beef Biryani</h4>
+              <span class="text-lg font-bold text-saffron-600 whitespace-nowrap ml-4">Rs. 850</span>
+            </div>
+            <p class="text-gray-600 leading-relaxed text-sm">Fragrant basmati rice layered with tender beef, exotic spices, and saffron.</p>
+          </div>
+        </div>
+        <!-- Item 3 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 group" data-aos="fade-up" data-aos-delay="200">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1645112411341-6c4fd023714a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Alfredo Pasta" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" referrerpolicy="no-referrer" />
+            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-saffron-700 uppercase tracking-wider">Continental</div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-4">
+              <h4 class="text-xl font-serif font-bold text-gray-900">Alfredo Pasta</h4>
+              <span class="text-lg font-bold text-saffron-600 whitespace-nowrap ml-4">Rs. 1,100</span>
+            </div>
+            <p class="text-gray-600 leading-relaxed text-sm">Fettuccine tossed in a rich, creamy parmesan sauce with grilled chicken breast.</p>
+          </div>
+        </div>
+        <!-- Item 4 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 group" data-aos="fade-up" data-aos-delay="0">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Zinger Burger" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" referrerpolicy="no-referrer" />
+            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-saffron-700 uppercase tracking-wider">Fast Food</div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-4">
+              <h4 class="text-xl font-serif font-bold text-gray-900">Zinger Burger</h4>
+              <span class="text-lg font-bold text-saffron-600 whitespace-nowrap ml-4">Rs. 650</span>
+            </div>
+            <p class="text-gray-600 leading-relaxed text-sm">Crispy fried chicken thigh, fresh lettuce, and our signature sauce in a toasted bun.</p>
+          </div>
+        </div>
+        <!-- Item 5 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 group" data-aos="fade-up" data-aos-delay="100">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="BBQ Platter" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" referrerpolicy="no-referrer" />
+            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-saffron-700 uppercase tracking-wider">BBQ</div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-4">
+              <h4 class="text-xl font-serif font-bold text-gray-900">BBQ Platter</h4>
+              <span class="text-lg font-bold text-saffron-600 whitespace-nowrap ml-4">Rs. 2,500</span>
+            </div>
+            <p class="text-gray-600 leading-relaxed text-sm">An assortment of our finest grilled meats including seekh kebabs, malai boti, and tikka.</p>
+          </div>
+        </div>
+        <!-- Item 6 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 group" data-aos="fade-up" data-aos-delay="200">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Fresh Juices & Mocktails" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" referrerpolicy="no-referrer" />
+            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-saffron-700 uppercase tracking-wider">Beverages</div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-4">
+              <h4 class="text-xl font-serif font-bold text-gray-900">Fresh Juices & Mocktails</h4>
+              <span class="text-lg font-bold text-saffron-600 whitespace-nowrap ml-4">From Rs. 350</span>
+            </div>
+            <p class="text-gray-600 leading-relaxed text-sm">Refreshing seasonal fruit juices and our signature mint margarita.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <h2 class="text-saffron-600 font-medium tracking-wider uppercase text-sm mb-2">Why Us</h2>
+        <h3 class="text-4xl md:text-5xl font-serif font-bold text-gray-900">Why Choose Saffron Street</h3>
+        <div class="w-24 h-1 bg-saffron-500 mx-auto mt-6 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 justify-center">
+        <div class="flex flex-col items-center text-center p-6 rounded-2xl hover:bg-saffron-50 transition-colors duration-300" data-aos="fade-up" data-aos-delay="0">
+          <div class="w-16 h-16 bg-saffron-100 rounded-full flex items-center justify-center mb-6 text-saffron-600">
+            <i data-lucide="chef-hat" class="w-8 h-8"></i>
+          </div>
+          <h4 class="text-xl font-serif font-bold text-gray-900 mb-3">Freshly Prepared</h4>
+          <p class="text-gray-600 leading-relaxed">Every dish is cooked to order using the finest, freshest ingredients available daily.</p>
+        </div>
+        <div class="flex flex-col items-center text-center p-6 rounded-2xl hover:bg-saffron-50 transition-colors duration-300" data-aos="fade-up" data-aos-delay="100">
+          <div class="w-16 h-16 bg-saffron-100 rounded-full flex items-center justify-center mb-6 text-saffron-600">
+            <i data-lucide="sparkles" class="w-8 h-8"></i>
+          </div>
+          <h4 class="text-xl font-serif font-bold text-gray-900 mb-3">Hygienic Kitchen</h4>
+          <p class="text-gray-600 leading-relaxed">We maintain the highest standards of cleanliness and food safety in our kitchen.</p>
+        </div>
+        <div class="flex flex-col items-center text-center p-6 rounded-2xl hover:bg-saffron-50 transition-colors duration-300" data-aos="fade-up" data-aos-delay="200">
+          <div class="w-16 h-16 bg-saffron-100 rounded-full flex items-center justify-center mb-6 text-saffron-600">
+            <i data-lucide="armchair" class="w-8 h-8"></i>
+          </div>
+          <h4 class="text-xl font-serif font-bold text-gray-900 mb-3">Comfortable Seating</h4>
+          <p class="text-gray-600 leading-relaxed">Relax in our thoughtfully designed interior that blends modern aesthetics with comfort.</p>
+        </div>
+        <div class="flex flex-col items-center text-center p-6 rounded-2xl hover:bg-saffron-50 transition-colors duration-300" data-aos="fade-up" data-aos-delay="300">
+          <div class="w-16 h-16 bg-saffron-100 rounded-full flex items-center justify-center mb-6 text-saffron-600">
+            <i data-lucide="users" class="w-8 h-8"></i>
+          </div>
+          <h4 class="text-xl font-serif font-bold text-gray-900 mb-3">Family Friendly</h4>
+          <p class="text-gray-600 leading-relaxed">A welcoming atmosphere perfect for family dinners, celebrations, and gatherings.</p>
+        </div>
+        <div class="flex flex-col items-center text-center p-6 rounded-2xl hover:bg-saffron-50 transition-colors duration-300" data-aos="fade-up" data-aos-delay="400">
+          <div class="w-16 h-16 bg-saffron-100 rounded-full flex items-center justify-center mb-6 text-saffron-600">
+            <i data-lucide="wallet" class="w-8 h-8"></i>
+          </div>
+          <h4 class="text-xl font-serif font-bold text-gray-900 mb-3">Affordable Prices</h4>
+          <p class="text-gray-600 leading-relaxed">Premium dining experience and exceptional taste without breaking the bank.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="py-24 bg-gray-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-end mb-12" data-aos="fade-up">
+        <div>
+          <h2 class="text-saffron-400 font-medium tracking-wider uppercase text-sm mb-2">Atmosphere</h2>
+          <h3 class="text-4xl md:text-5xl font-serif font-bold">Our Gallery</h3>
+        </div>
+        <p class="text-gray-400 max-w-md mt-4 md:mt-0 text-right">A glimpse into the Saffron Street Kitchen experience. From our vibrant dishes to our welcoming ambiance.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[250px]">
+        <div class="relative overflow-hidden rounded-xl group col-span-1 md:col-span-2 row-span-2" data-aos="zoom-in" data-aos-delay="0">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Interior dining setup" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" referrerpolicy="no-referrer" />
+        </div>
+        <div class="relative overflow-hidden rounded-xl group col-span-1 row-span-1" data-aos="zoom-in" data-aos-delay="100">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="BBQ grill" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" referrerpolicy="no-referrer" />
+        </div>
+        <div class="relative overflow-hidden rounded-xl group col-span-1 row-span-1" data-aos="zoom-in" data-aos-delay="200">
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Close-up food shots" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" referrerpolicy="no-referrer" />
+        </div>
+        <div class="relative overflow-hidden rounded-xl group col-span-1 md:col-span-2 row-span-1" data-aos="zoom-in" data-aos-delay="300">
+          <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Drinks" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" referrerpolicy="no-referrer" />
+        </div>
+        <div class="relative overflow-hidden rounded-xl group col-span-1 md:col-span-2 row-span-1" data-aos="zoom-in" data-aos-delay="400">
+          <img src="https://images.unsplash.com/photo-1563805042-7684c8a9e9cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Desserts" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" referrerpolicy="no-referrer" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-24 bg-saffron-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <h2 class="text-saffron-600 font-medium tracking-wider uppercase text-sm mb-2">Get in Touch</h2>
+        <h3 class="text-4xl md:text-5xl font-serif font-bold text-gray-900">Visit or Contact Us</h3>
+        <div class="w-24 h-1 bg-saffron-500 mx-auto mt-6 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <!-- Contact Info -->
+        <div class="space-y-10" data-aos="fade-right">
+          <div class="bg-white p-8 rounded-2xl shadow-sm">
+            <h4 class="text-2xl font-serif font-bold text-gray-900 mb-6">Contact Information</h4>
+            <div class="space-y-6">
+              <div class="flex items-start">
+                <div class="flex-shrink-0 w-12 h-12 bg-saffron-100 rounded-full flex items-center justify-center text-saffron-600 mt-1">
+                  <i data-lucide="map-pin" class="w-6 h-6"></i>
+                </div>
+                <div class="ml-4">
+                  <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Location</p>
+                  <p class="text-lg text-gray-900 mt-1">Bahadurabad, Karachi, Pakistan</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="flex-shrink-0 w-12 h-12 bg-saffron-100 rounded-full flex items-center justify-center text-saffron-600 mt-1">
+                  <i data-lucide="phone" class="w-6 h-6"></i>
+                </div>
+                <div class="ml-4">
+                  <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Phone & WhatsApp</p>
+                  <p class="text-lg text-gray-900 mt-1">+92 321 6543210</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="flex-shrink-0 w-12 h-12 bg-saffron-100 rounded-full flex items-center justify-center text-saffron-600 mt-1">
+                  <i data-lucide="mail" class="w-6 h-6"></i>
+                </div>
+                <div class="ml-4">
+                  <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Email</p>
+                  <p class="text-lg text-gray-900 mt-1">hello@saffronstreetkitchen.com</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-gray-900 text-white p-8 rounded-2xl shadow-xl">
+            <div class="flex items-center mb-6">
+              <i data-lucide="clock" class="w-8 h-8 text-saffron-400 mr-4"></i>
+              <h4 class="text-2xl font-serif font-bold">Opening Hours</h4>
+            </div>
+            <div class="space-y-4">
+              <div class="flex justify-between items-center border-b border-gray-700 pb-4">
+                <span class="text-gray-300">Monday – Thursday</span>
+                <span class="font-medium">12:00 PM – 11:00 PM</span>
+              </div>
+              <div class="flex justify-between items-center pt-2">
+                <span class="text-gray-300">Friday – Sunday</span>
+                <span class="font-medium text-saffron-400">1:00 PM – 12:30 AM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="bg-white p-8 md:p-10 rounded-2xl shadow-xl border border-gray-100" data-aos="fade-left">
+          <h4 class="text-2xl font-serif font-bold text-gray-900 mb-2">Send us a Message</h4>
+          <p class="text-gray-500 mb-8">Have a question or want to book a table? Fill out the form below.</p>
+          
+          <form action="https://formspree.io/f/xdapvrre" method="POST" class="space-y-6">
+            <div>
+              <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+              <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-saffron-500 focus:border-saffron-500 outline-none transition-colors" placeholder="John Doe" />
+            </div>
+            <div>
+              <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+              <input type="tel" id="phone" name="phone" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-saffron-500 focus:border-saffron-500 outline-none transition-colors" placeholder="+92 3XX XXXXXXX" />
+            </div>
+            <div>
+              <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+              <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-saffron-500 focus:border-saffron-500 outline-none transition-colors resize-none" placeholder="How can we help you?"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-saffron-600 hover:bg-saffron-700 text-white font-medium py-4 rounded-lg transition-colors duration-300">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-950 text-gray-300 py-12 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center md:items-start">
+        <div class="flex flex-col items-center md:items-start">
+          <div class="flex items-center gap-2 mb-4">
+            <i data-lucide="utensils-crossed" class="h-8 w-8 text-saffron-500"></i>
+            <span class="font-serif text-2xl font-bold text-white">Saffron Street</span>
+          </div>
+          <p class="text-sm text-gray-400 text-center md:text-left max-w-xs">A modern casual dining restaurant offering a fusion of Pakistani and continental flavors.</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <h4 class="text-white font-medium mb-4 uppercase tracking-wider text-sm">Quick Links</h4>
+          <ul class="space-y-2 text-center">
+            <li><a href="#home" class="hover:text-saffron-400 transition-colors">Home</a></li>
+            <li><a href="#about" class="hover:text-saffron-400 transition-colors">About Us</a></li>
+            <li><a href="#menu" class="hover:text-saffron-400 transition-colors">Menu</a></li>
+            <li><a href="#gallery" class="hover:text-saffron-400 transition-colors">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="flex flex-col items-center md:items-end">
+          <h4 class="text-white font-medium mb-4 uppercase tracking-wider text-sm">Follow Us</h4>
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-saffron-600 hover:text-white transition-all duration-300"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-saffron-600 hover:text-white transition-all duration-300"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-saffron-600 hover:text-white transition-all duration-300"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-12 pt-8 border-t border-gray-800 text-center text-sm text-gray-500">
+        <p>&copy; <span id="year"></span> Saffron Street Kitchen. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- AOS Animation JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <script>
+    // Initialize Icons
+    lucide.createIcons();
+    
+    // Initialize Animations
+    AOS.init({ once: true, offset: 100 });
+
+    // Set Current Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Navbar Scroll Logic
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
